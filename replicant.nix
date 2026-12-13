@@ -93,6 +93,7 @@
       efiArch = pkgs.stdenv.hostPlatform.efiArch;
     in
     {
+      enable = true;
       name = "image";
       partitions = {
         "efi" = {

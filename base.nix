@@ -13,12 +13,12 @@
 
   # systemd managed nixos container
   systemd.nspawn.nixos = {
-    execConfig = {
+    settings.Exec = {
       Boot = false;
       Parameters = "/init";
       PrivateUsers = false;
     };
-    filesConfig = {
+    settings.Files = {
       Bind = "/home/danielbarter/container:/host";
       Overlay = "/nix/store:/var/lib/machines/nixos/nix-store-upper:/nix/store";
     };
@@ -49,11 +49,7 @@
     efi.canTouchEfiVariables = true;
   };
 
-  # use systemd in stage 1. Easier to diagnose issues when they arise
-  boot.initrd.systemd = {
-    enable = true;
-    emergencyAccess = true;
-  };
+  boot.initrd.systemd.emergencyAccess = true;
 
   hardware.enableAllFirmware = true;
 

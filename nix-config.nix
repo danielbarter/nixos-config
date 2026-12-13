@@ -17,7 +17,7 @@ in {
 
   nix = {
     settings = {
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command" "flakes" ];
       trusted-public-keys = map (name: lib.strings.fileContents (./keys/nix + "/${name}")) (
         builtins.filter (name: publicKeys.${name} == "regular" && lib.hasSuffix ".pub" name)
           (builtins.attrNames publicKeys)
