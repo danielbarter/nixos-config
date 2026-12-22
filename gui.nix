@@ -38,6 +38,9 @@
   services.desktopManager.cosmic.enable = true;
   hardware.bluetooth.enable = true;
 
+  # Prefer color emoji over Unifont when the terminal needs a fallback glyph.
+  fonts.fontconfig.defaultFonts.monospace = [ "DejaVu Sans Mono" "Noto Color Emoji" ];
+
   environment.systemPackages = [
     pkgs.alacritty
     pkgs.zathura
